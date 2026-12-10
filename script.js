@@ -95,27 +95,35 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ========================================================================
-     1B. CARROSSEL CONTÍNUO DOS 5 CARDS DO KIT COMPLETO
-     Passa devagar para o lado em loop infinito, pausa ao passar o mouse ou
-     tocar/arrastar e permite navegar manualmente pelos botões ou arraste.
+     1B. CARROSSÉIS CONTÍNUOS DOS CARDS DO KIT COMPLETO (2 CARROSSÉIS INDEPENDENTES)
+     - Carrossel 1: Itens 1, 2 e 3 (Vila Natalina e coleções de casinhas)
+     - Carrossel 2: Itens 4 e 5 (Recortes decorativos e 25 cartões-postais)
+     Passam devagar para o lado em loop infinito, pausam ao passar o mouse ou
+     tocar/arrastar e permitem navegar manualmente pelos botões ou arraste.
      ======================================================================== */
-  const kitCarousel = document.querySelector('[data-kit-carousel]');
-  const kitViewport = document.querySelector('[data-kit-carousel-viewport]');
-  const kitTrack = document.querySelector('[data-kit-carousel-track]');
-  const kitPrevBtn = document.querySelector('[data-kit-carousel-prev]');
-  const kitNextBtn = document.querySelector('[data-kit-carousel-next]');
+  const kitCarousels = Array.from(document.querySelectorAll('[data-kit-carousel]'));
 
-  if (kitCarousel && kitViewport && kitTrack) {
+  kitCarousels.forEach((kitCarousel) => {
+    const kitViewport = kitCarousel.querySelector('[data-kit-carousel-viewport]');
+    const kitTrack = kitCarousel.querySelector('[data-kit-carousel-track]');
+    const kitPrevBtn = kitCarousel.querySelector('[data-kit-carousel-prev]');
+    const kitNextBtn = kitCarousel.querySelector('[data-kit-carousel-next]');
+
+    if (!kitViewport || !kitTrack) return;
+
     const originalCards = Array.from(kitTrack.children);
 
     if (originalCards.length > 1) {
-      // Clona os cards uma vez para formar um loop infinito contínuo sem saltos
+      // Clona os cards (2x quando há apenas 2 cards) para garantir loop infinito contínuo em qualquer largura de tela
+      const cloneCycles = originalCards.length <= 2 ? 2 : 1;
       const fragment = document.createDocumentFragment();
-      originalCards.forEach((card) => {
-        const clone = card.cloneNode(true);
-        clone.setAttribute('aria-hidden', 'true');
-        fragment.appendChild(clone);
-      });
+      for (let cycle = 0; cycle < cloneCycles; cycle++) {
+        originalCards.forEach((card) => {
+          const clone = card.cloneNode(true);
+          clone.setAttribute('aria-hidden', 'true');
+          fragment.appendChild(clone);
+        });
+      }
       kitTrack.appendChild(fragment);
 
       const firstOriginal = originalCards[0];
@@ -208,12 +216,16 @@ document.addEventListener('DOMContentLoaded', () => {
         window.requestAnimationFrame(tick);
       }
 
-      // Pausa ao passar o mouse no computador
-      kitViewport.addEventListener('mouseenter', () => {
-        isHoverPaused = true;
+      // Pausa ao passar o mouse no computador (ignora toques no celular para não travar após o toque)
+      kitViewport.addEventListener('pointerenter', (e) => {
+        if (e.pointerType === 'mouse') {
+          isHoverPaused = true;
+        }
       });
-      kitViewport.addEventListener('mouseleave', () => {
-        isHoverPaused = false;
+      kitViewport.addEventListener('pointerleave', (e) => {
+        if (e.pointerType === 'mouse') {
+          isHoverPaused = false;
+        }
       });
 
       // Arraste com mouse ou dedo (touch)
@@ -280,7 +292,7 @@ document.addEventListener('DOMContentLoaded', () => {
       measureLoop();
       window.requestAnimationFrame(tick);
     }
-  }
+  });
 
   /* ========================================================================
      2. ACORDEÓN DE PREGUNTAS FRECUENTES
