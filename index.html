@@ -162,6 +162,20 @@
           </div>
         </div>
 
+        <div class="presentation-video">
+          <div class="presentation-video-frame">
+            <video
+              controls
+              playsinline
+              preload="metadata"
+              aria-label="Vídeo de apresentação do Kit Navideño"
+            >
+              <source src="video/apresentacao-kit.mp4#t=0.001" type="video/mp4">
+              Seu navegador não suporta a reprodução de vídeo.
+            </video>
+          </div>
+        </div>
+
         <div class="presentation-highlight">
           <p class="highlight-lead">
             “Mais do que enfeites de papel, é a alegria de criar sua decoração, reunir a família e entregar cartões escritos à mão para quem você ama.”
@@ -259,8 +273,11 @@
             Por um pagamento único de <strong>US$ 17,90 no total</strong>, o Kit Navideño Completo já inclui a Vila Natalina e mais quatro coleções completas para você decorar, criar atividades e preparar cartões de Natal.
           </p>
         </div>
+      </div>
 
-        <div class="kit-items-stack">
+      <div class="kit-carousel" data-kit-carousel aria-label="Carrossel dos 5 materiais incluídos no Kit Navideño Completo">
+        <div class="kit-carousel-viewport" data-kit-carousel-viewport>
+          <div class="kit-items-stack kit-carousel-track" data-kit-carousel-track>
           <!-- ITEM 1: A Vila Natalina -->
           <article class="kit-item-card">
             <div class="kit-item-media">
@@ -367,6 +384,25 @@
               </ul>
             </div>
           </article>
+          </div>
+        </div>
+
+        <div class="container">
+          <div class="kit-carousel-controls">
+            <button type="button" class="carousel-btn" data-kit-carousel-prev aria-label="Ver item anterior do kit">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+              <span>Anterior</span>
+            </button>
+            <p class="kit-carousel-hint">Deslize ou passe o mouse para pausar</p>
+            <button type="button" class="carousel-btn" data-kit-carousel-next aria-label="Ver próximo item do kit">
+              <span>Próximo</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </button>
+          </div>
         </div>
       </div>
     </section>

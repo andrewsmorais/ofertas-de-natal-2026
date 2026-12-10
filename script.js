@@ -95,6 +95,194 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ========================================================================
+     1B. CARROSSEL CONTÍNUO DOS 5 CARDS DO KIT COMPLETO
+     Passa devagar para o lado em loop infinito, pausa ao passar o mouse ou
+     tocar/arrastar e permite navegar manualmente pelos botões ou arraste.
+     ======================================================================== */
+  const kitCarousel = document.querySelector('[data-kit-carousel]');
+  const kitViewport = document.querySelector('[data-kit-carousel-viewport]');
+  const kitTrack = document.querySelector('[data-kit-carousel-track]');
+  const kitPrevBtn = document.querySelector('[data-kit-carousel-prev]');
+  const kitNextBtn = document.querySelector('[data-kit-carousel-next]');
+
+  if (kitCarousel && kitViewport && kitTrack) {
+    const originalCards = Array.from(kitTrack.children);
+
+    if (originalCards.length > 1) {
+      // Clona os cards uma vez para formar um loop infinito contínuo sem saltos
+      const fragment = document.createDocumentFragment();
+      originalCards.forEach((card) => {
+        const clone = card.cloneNode(true);
+        clone.setAttribute('aria-hidden', 'true');
+        fragment.appendChild(clone);
+      });
+      kitTrack.appendChild(fragment);
+
+      const firstOriginal = originalCards[0];
+      const firstClone = kitTrack.children[originalCards.length];
+
+      let loopWidth = 0;
+      let stepWidth = 0;
+      let offset = 0;
+      let lastTimestamp = null;
+      let isHoverPaused = false;
+      let isDragging = false;
+      let resumeAfterTimestamp = 0;
+
+      // Animação suave ao clicar em Anterior / Próximo
+      let tweenStart = 0;
+      let tweenFrom = 0;
+      let tweenTo = 0;
+      let tweenDuration = 480;
+      let isTweening = false;
+
+      const prefersReducedMotion =
+        window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function measureLoop() {
+        loopWidth = firstClone.offsetLeft - firstOriginal.offsetLeft;
+        const secondOriginal = originalCards[1];
+        stepWidth = secondOriginal
+          ? secondOriginal.offsetLeft - firstOriginal.offsetLeft
+          : firstOriginal.offsetWidth;
+        normalizeOffset();
+      }
+
+      function normalizeOffset() {
+        if (loopWidth <= 0) return;
+        offset = ((offset % loopWidth) + loopWidth) % loopWidth;
+      }
+
+      function renderTrack() {
+        const visualOffset =
+          loopWidth > 0 ? ((offset % loopWidth) + loopWidth) % loopWidth : offset;
+        kitTrack.style.transform = `translate3d(${-visualOffset}px, 0, 0)`;
+      }
+
+      function easeInOutCubic(t) {
+        return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      }
+
+      function nudgeBy(direction) {
+        if (loopWidth <= 0 || stepWidth <= 0) measureLoop();
+        isTweening = true;
+        tweenStart = performance.now();
+        tweenFrom = offset;
+        tweenTo = offset + direction * stepWidth;
+        resumeAfterTimestamp = tweenStart + tweenDuration + 1200;
+      }
+
+      function tick(now) {
+        if (lastTimestamp === null) {
+          lastTimestamp = now;
+        }
+        const dt = Math.min((now - lastTimestamp) / 1000, 0.05);
+        lastTimestamp = now;
+
+        if (loopWidth <= 0) {
+          measureLoop();
+        }
+
+        if (isTweening) {
+          const progress = Math.min((now - tweenStart) / tweenDuration, 1);
+          const eased = easeInOutCubic(progress);
+          offset = tweenFrom + (tweenTo - tweenFrom) * eased;
+          if (progress >= 1) {
+            isTweening = false;
+            normalizeOffset();
+          }
+          renderTrack();
+        } else if (
+          !prefersReducedMotion &&
+          !isHoverPaused &&
+          !isDragging &&
+          now >= resumeAfterTimestamp &&
+          loopWidth > 0
+        ) {
+          const speedPxPerSec = window.innerWidth <= 900 ? 30 : 38;
+          offset += speedPxPerSec * dt;
+          normalizeOffset();
+          renderTrack();
+        }
+
+        window.requestAnimationFrame(tick);
+      }
+
+      // Pausa ao passar o mouse no computador
+      kitViewport.addEventListener('mouseenter', () => {
+        isHoverPaused = true;
+      });
+      kitViewport.addEventListener('mouseleave', () => {
+        isHoverPaused = false;
+      });
+
+      // Arraste com mouse ou dedo (touch)
+      let dragStartX = 0;
+      let dragStartY = 0;
+      let dragStartOffset = 0;
+      let dragAxisLocked = null;
+
+      kitViewport.addEventListener('pointerdown', (e) => {
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        isTweening = false;
+        isDragging = true;
+        dragAxisLocked = null;
+        dragStartX = e.clientX;
+        dragStartY = e.clientY;
+        dragStartOffset = offset;
+        kitViewport.classList.add('is-dragging');
+        if (e.pointerType === 'mouse' && kitViewport.setPointerCapture) {
+          kitViewport.setPointerCapture(e.pointerId);
+        }
+      });
+
+      kitViewport.addEventListener('pointermove', (e) => {
+        if (!isDragging) return;
+        const dx = e.clientX - dragStartX;
+        const dy = e.clientY - dragStartY;
+
+        if (dragAxisLocked === null) {
+          if (Math.abs(dx) > 6 || Math.abs(dy) > 6) {
+            dragAxisLocked = Math.abs(dx) >= Math.abs(dy) ? 'x' : 'y';
+          } else {
+            return;
+          }
+        }
+
+        if (dragAxisLocked === 'x') {
+          offset = dragStartOffset - dx;
+          normalizeOffset();
+          renderTrack();
+        }
+      });
+
+      function endDrag() {
+        if (!isDragging) return;
+        isDragging = false;
+        dragAxisLocked = null;
+        kitViewport.classList.remove('is-dragging');
+        resumeAfterTimestamp = performance.now() + 1200;
+      }
+
+      kitViewport.addEventListener('pointerup', endDrag);
+      kitViewport.addEventListener('pointercancel', endDrag);
+
+      if (kitPrevBtn) {
+        kitPrevBtn.addEventListener('click', () => nudgeBy(-1));
+      }
+
+      if (kitNextBtn) {
+        kitNextBtn.addEventListener('click', () => nudgeBy(1));
+      }
+
+      window.addEventListener('resize', measureLoop);
+      window.addEventListener('load', measureLoop);
+      measureLoop();
+      window.requestAnimationFrame(tick);
+    }
+  }
+
+  /* ========================================================================
      2. ACORDEÓN DE PREGUNTAS FRECUENTES
      ======================================================================== */
   const faqButtons = document.querySelectorAll('.faq-question');

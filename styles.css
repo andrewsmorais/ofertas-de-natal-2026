@@ -440,6 +440,28 @@ p {
   line-height: 1.5;
 }
 
+.presentation-video {
+  margin: 3rem auto 0;
+  max-width: 760px;
+}
+
+.presentation-video-frame {
+  background-color: var(--cream-50);
+  border: 1.5px solid var(--gold-500);
+  border-radius: var(--radius-lg);
+  padding: 0.65rem;
+  box-shadow: var(--shadow-md);
+}
+
+.presentation-video-frame video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: calc(var(--radius-lg) - 6px);
+  background-color: var(--pine-900);
+}
+
 .presentation-highlight {
   margin: 3rem auto 0;
   max-width: 760px;
@@ -449,6 +471,10 @@ p {
   border-radius: var(--radius-lg);
   padding: 1.85rem 2rem;
   box-shadow: var(--shadow-sm);
+}
+
+.presentation-video + .presentation-highlight {
+  margin-top: 1.75rem;
 }
 
 .presentation-highlight p.highlight-lead {
@@ -684,24 +710,72 @@ p {
   padding: 4.5rem 0;
   background-color: var(--cream-50);
   border-bottom: 1px solid var(--cream-300);
+  overflow-x: clip;
 }
 
 .kit-contents-section .container {
   max-width: 1320px;
 }
 
-.kit-items-stack {
+.kit-carousel {
+  width: 100%;
+  position: relative;
+}
+
+.kit-carousel-viewport {
+  width: 100%;
+  overflow: hidden;
+  padding: 0.75rem 0 1.25rem;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
+  position: relative;
+}
+
+.kit-carousel-viewport.is-dragging {
+  cursor: grabbing;
+}
+
+.kit-carousel-viewport::before,
+.kit-carousel-viewport::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 48px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.kit-carousel-viewport::before {
+  left: 0;
+  background: linear-gradient(90deg, var(--cream-50) 0%, rgba(255, 253, 248, 0) 100%);
+}
+
+.kit-carousel-viewport::after {
+  right: 0;
+  background: linear-gradient(270deg, var(--cream-50) 0%, rgba(255, 253, 248, 0) 100%);
+}
+
+.kit-items-stack.kit-carousel-track {
   display: flex;
-  flex-direction: column;
-  gap: 2.25rem;
-  max-width: 1280px;
-  margin: 0 auto;
+  flex-direction: row;
+  align-items: stretch;
+  gap: 1.75rem;
+  width: max-content;
+  max-width: none;
+  margin: 0;
+  padding: 0 1.5rem;
+  will-change: transform;
 }
 
 .kit-item-card {
+  flex: 0 0 840px;
+  width: 840px;
   display: grid;
-  grid-template-columns: 1.85fr 1fr;
-  gap: 2rem;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 1.75rem;
   align-items: center;
   background-color: var(--cream-100);
   border: 2px solid var(--cream-300);
@@ -711,7 +785,7 @@ p {
 }
 
 .kit-item-card--featured {
-  grid-template-columns: 1.55fr 1fr;
+  grid-template-columns: 1.35fr 1fr;
   background-color: var(--pine-900);
   color: var(--cream-50);
   border-color: var(--gold-500);
@@ -729,17 +803,39 @@ p {
 
 .kit-item-media {
   width: 100%;
+  height: 380px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   border-radius: var(--radius-md);
   overflow: hidden;
   border: 1.5px solid rgba(207, 155, 56, 0.55);
   background-color: var(--cream-50);
   box-shadow: var(--shadow-sm);
+  padding: 0.45rem;
 }
 
 .kit-item-media img {
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: contain;
   display: block;
+  pointer-events: none;
+}
+
+.kit-carousel-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  margin-top: 0.75rem;
+}
+
+.kit-carousel-hint {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--ink-500);
+  text-align: center;
 }
 
 .kit-item-body h3 {
@@ -1081,16 +1177,35 @@ p {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .kit-item-card {
+  .kit-item-card,
+  .kit-item-card--featured {
+    flex: 0 0 min(86vw, 440px);
+    width: min(86vw, 440px);
     grid-template-columns: 1fr;
-    gap: 1.5rem;
-    padding: 1.35rem;
+    gap: 1.25rem;
+    padding: 1.2rem;
+    align-content: start;
   }
 
   .kit-item-media {
     width: 100%;
+    height: 260px;
     max-width: 100%;
     margin: 0 auto;
+  }
+
+  .kit-carousel-viewport::before,
+  .kit-carousel-viewport::after {
+    width: 20px;
+  }
+
+  .kit-items-stack.kit-carousel-track {
+    gap: 1.15rem;
+    padding: 0 1rem;
+  }
+
+  .kit-carousel-hint {
+    font-size: 0.84rem;
   }
 
   /* En celular, una opción debajo de la otra como pidió el usuario */
@@ -1142,6 +1257,18 @@ p {
 
   .carousel-btn {
     padding: 0.65rem 0.9rem;
+  }
+
+  .presentation-video {
+    margin-top: 2rem;
+  }
+
+  .presentation-video-frame {
+    padding: 0.4rem;
+  }
+
+  .presentation-video + .presentation-highlight {
+    margin-top: 1.25rem;
   }
 
   .btn-primary,
