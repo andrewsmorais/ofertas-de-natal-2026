@@ -114,8 +114,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const originalCards = Array.from(kitTrack.children);
 
     if (originalCards.length > 1) {
-      // Clona os cards (2x quando há apenas 2 cards) para garantir loop infinito contínuo em qualquer largura de tela
-      const cloneCycles = originalCards.length <= 2 ? 2 : 1;
+      // Clona os cards (3x quando há apenas 2 cards, 2x para 3+) para garantir loop infinito contínuo em qualquer largura de tela
+      const cloneCycles = originalCards.length <= 2 ? 3 : 2;
       const fragment = document.createDocumentFragment();
       for (let cycle = 0; cycle < cloneCycles; cycle++) {
         originalCards.forEach((card) => {

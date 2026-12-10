@@ -774,40 +774,36 @@ p {
   display: flex;
   flex-direction: row;
   align-items: stretch;
-  gap: 1.35rem;
+  gap: 1.15rem;
   width: max-content;
   max-width: none;
   margin: 0;
-  padding: 0 0.75rem;
+  padding: 0 0.65rem;
   will-change: transform;
 }
 
 .kit-item-card {
-  flex: 0 0 660px;
-  width: 660px;
-  display: grid;
-  grid-template-columns: 1.35fr 1fr;
-  gap: 1.35rem;
-  align-items: center;
+  flex: 0 0 315px;
+  width: 315px;
+  aspect-ratio: 9 / 16;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
   background-color: var(--cream-100);
   border: 2px solid var(--cream-300);
   border-radius: var(--radius-lg);
-  padding: 1.2rem;
+  padding: 0.95rem;
   box-shadow: var(--shadow-md);
 }
 
 .kit-item-card--featured {
-  flex: 0 0 660px;
-  width: 660px;
-  grid-template-columns: 1.05fr 1fr;
+  flex: 0 0 315px;
+  width: 315px;
+  aspect-ratio: 9 / 16;
   background-color: var(--pine-900);
   color: var(--cream-50);
   border-color: var(--gold-500);
   box-shadow: var(--shadow-lg);
-}
-
-.kit-carousel--featured .kit-item-media {
-  height: 380px;
 }
 
 .kit-item-card--featured h3 {
@@ -820,8 +816,9 @@ p {
 }
 
 .kit-item-media {
+  flex: 1 1 0;
+  min-height: 0;
   width: 100%;
-  height: 295px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -830,7 +827,7 @@ p {
   border: 1.5px solid rgba(207, 155, 56, 0.55);
   background-color: var(--cream-50);
   box-shadow: var(--shadow-sm);
-  padding: 0.4rem;
+  padding: 0.35rem;
 }
 
 .kit-item-media img {
@@ -839,6 +836,10 @@ p {
   object-fit: contain;
   display: block;
   pointer-events: none;
+}
+
+.kit-item-body {
+  flex: 0 0 auto;
 }
 
 .kit-carousel-controls {
@@ -857,14 +858,16 @@ p {
 }
 
 .kit-item-body h3 {
-  font-size: clamp(1.16rem, 1.8vw, 1.38rem);
-  margin-bottom: 0.5rem;
+  font-size: 1.04rem;
+  line-height: 1.26;
+  margin-bottom: 0.4rem;
 }
 
 .kit-item-body p {
-  font-size: 0.96rem;
+  font-size: 0.85rem;
+  line-height: 1.44;
   color: var(--ink-700);
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.52rem;
 }
 
 .kit-item-card--featured .kit-item-body p {
@@ -877,20 +880,23 @@ p {
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.48rem;
-  font-size: 0.93rem;
+  gap: 0.36rem;
+  font-size: 0.82rem;
+  line-height: 1.36;
 }
 
 .kit-item-details li {
   display: flex;
   align-items: flex-start;
-  gap: 0.55rem;
+  gap: 0.42rem;
 }
 
 .kit-item-details svg {
+  width: 15px;
+  height: 15px;
   color: var(--crimson-700);
   flex-shrink: 0;
-  margin-top: 0.22rem;
+  margin-top: 0.16rem;
 }
 
 .kit-item-card--featured .kit-item-details svg {
@@ -1197,28 +1203,16 @@ p {
 
   .kit-carousel {
     max-width: 680px;
-    padding: 0 1rem;
+    padding: 0 0.9rem;
   }
 
   .kit-item-card,
   .kit-item-card--featured {
-    flex: 0 0 min(82vw, 390px);
-    width: min(82vw, 390px);
-    grid-template-columns: 1fr;
-    gap: 1.1rem;
-    padding: 1.1rem;
-    align-content: start;
-  }
-
-  .kit-item-media {
-    width: 100%;
-    height: 230px;
-    max-width: 100%;
-    margin: 0 auto;
-  }
-
-  .kit-carousel--featured .kit-item-media {
-    height: 310px;
+    flex: 0 0 min(74vw, 306px);
+    width: min(74vw, 306px);
+    aspect-ratio: 9 / 16;
+    gap: 0.8rem;
+    padding: 0.9rem;
   }
 
   .kit-carousel + .kit-carousel {
@@ -1231,8 +1225,8 @@ p {
   }
 
   .kit-items-stack.kit-carousel-track {
-    gap: 1rem;
-    padding: 0 0.5rem;
+    gap: 0.9rem;
+    padding: 0 0.45rem;
   }
 
   .kit-carousel-hint {
@@ -1247,12 +1241,25 @@ p {
 }
 
 @media (max-width: 600px) {
+  .top-notice {
+    padding: 0.55rem 0.75rem;
+    font-size: 0.83rem;
+  }
+
+  .container {
+    padding: 0 1rem;
+  }
+
+  .section-header {
+    margin-bottom: 1.85rem;
+  }
+
   .hero-section {
-    padding: 2.25rem 0 3rem;
+    padding: 2rem 0 2.75rem;
   }
 
   .hero-section .container {
-    padding: 0 0.6rem;
+    padding: 0 0.75rem;
   }
 
   .hero-figure {
@@ -1265,7 +1272,19 @@ p {
   .kit-contents-section,
   .pricing-section,
   .faq-section {
-    padding: 3.25rem 0;
+    padding: 2.75rem 0;
+  }
+
+  .feature-row {
+    padding: 0.95rem 1rem;
+  }
+
+  .presentation-highlight {
+    padding: 1.25rem 1.1rem;
+  }
+
+  .step-card {
+    padding: 1.25rem 1.1rem;
   }
 
   .steps-grid {
@@ -1275,7 +1294,7 @@ p {
   .materials-banner {
     flex-direction: column;
     text-align: center;
-    padding: 1.1rem;
+    padding: 1.05rem;
   }
 
   .carousel-slide {
@@ -1288,10 +1307,13 @@ p {
 
   .carousel-btn {
     padding: 0.65rem 0.9rem;
+    min-width: 44px;
+    min-height: 44px;
+    justify-content: center;
   }
 
   .presentation-video {
-    margin-top: 2rem;
+    margin-top: 1.75rem;
   }
 
   .presentation-video-frame {
@@ -1299,11 +1321,12 @@ p {
   }
 
   .presentation-video + .presentation-highlight {
-    margin-top: 1.25rem;
+    margin-top: 1.2rem;
   }
 
   .kit-carousel {
-    padding: 0 0.85rem;
+    max-width: 100%;
+    padding: 0 0.75rem;
   }
 
   .kit-carousel-viewport::before,
@@ -1313,44 +1336,50 @@ p {
 
   .kit-item-card,
   .kit-item-card--featured {
-    flex: 0 0 82vw;
-    width: 82vw;
-    padding: 0.95rem;
-    gap: 0.9rem;
-  }
-
-  .kit-item-media {
-    height: 205px;
-  }
-
-  .kit-carousel--featured .kit-item-media {
-    height: 275px;
+    flex: 0 0 min(78vw, 296px);
+    width: min(78vw, 296px);
+    aspect-ratio: 9 / 16;
+    padding: 0.85rem;
+    gap: 0.72rem;
   }
 
   .kit-item-body h3 {
-    font-size: 1.12rem;
-    margin-bottom: 0.4rem;
+    font-size: 0.97rem;
+    line-height: 1.24;
+    margin-bottom: 0.34rem;
   }
 
   .kit-item-body p {
-    font-size: 0.92rem;
-    margin-bottom: 0.6rem;
+    font-size: 0.82rem;
+    line-height: 1.4;
+    margin-bottom: 0.45rem;
   }
 
   .kit-item-details {
-    font-size: 0.89rem;
-    gap: 0.42rem;
+    font-size: 0.79rem;
+    line-height: 1.34;
+    gap: 0.3rem;
   }
 
   .kit-carousel-controls {
     gap: 0.75rem;
   }
 
+  .price-card {
+    padding: 1.5rem 1.15rem;
+  }
+
+  .faq-question {
+    padding: 1rem 1.05rem;
+    font-size: 0.98rem;
+  }
+
   .btn-primary,
   .btn-secondary {
     width: 100%;
-    padding: 0.95rem 1.35rem;
-    font-size: 1.05rem;
+    min-height: 52px;
+    padding: 0.95rem 1.25rem;
+    font-size: 1.02rem;
   }
 }
 
