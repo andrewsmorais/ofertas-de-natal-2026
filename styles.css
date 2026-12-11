@@ -832,15 +832,36 @@ p {
   box-shadow: var(--shadow-lg);
 }
 
-/* Selo discreto indicando que o card pode ser ampliado */
-.kit-item-media {
+/* Selo discreto indicando que o card ou foto pode ser ampliado */
+.kit-item-media,
+.hero-figure,
+.presentation-visual {
   position: relative;
+}
+
+.hero-figure,
+.presentation-visual {
+  cursor: zoom-in;
+  transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+}
+
+.hero-figure:hover,
+.presentation-visual:hover {
+  transform: translateY(-4px) scale(1.01);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--gold-500);
+}
+
+.hero-figure:active,
+.presentation-visual:active {
+  transform: scale(0.98);
 }
 
 .kit-zoom-pill {
   position: absolute;
-  top: 0.5rem;
-  right: 0.5rem;
+  top: 0.55rem;
+  right: 0.55rem;
+  z-index: 3;
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
@@ -858,7 +879,9 @@ p {
   transition: transform 0.2s ease, background-color 0.2s ease;
 }
 
-.kit-item-card:hover .kit-zoom-pill {
+.kit-item-card:hover .kit-zoom-pill,
+.hero-figure:hover .kit-zoom-pill,
+.presentation-visual:hover .kit-zoom-pill {
   transform: scale(1.06);
   background-color: var(--crimson-700);
   color: var(--cream-50);
@@ -965,6 +988,41 @@ body.is-kit-zoom-open {
 .kit-zoom-stage .kit-item-details {
   font-size: clamp(0.94rem, 1.4vw, 1.06rem);
   gap: 0.6rem;
+}
+
+.kit-zoom-stage .kit-zoom-photo-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  width: min(1040px, 94vw);
+  max-height: 84vh;
+  padding: 0.9rem;
+  border-radius: var(--radius-lg);
+  background-color: var(--cream-50);
+  border: 2.5px solid var(--gold-400);
+  box-shadow:
+    0 0 0 3px rgba(227, 182, 90, 0.35),
+    0 0 46px rgba(227, 182, 90, 0.42),
+    0 32px 80px rgba(0, 0, 0, 0.65);
+  cursor: zoom-out;
+}
+
+.kit-zoom-stage .kit-zoom-photo-box img {
+  width: 100%;
+  max-height: 74vh;
+  height: auto;
+  object-fit: contain;
+  border-radius: calc(var(--radius-lg) - 6px);
+  display: block;
+}
+
+.kit-zoom-stage .kit-zoom-photo-caption {
+  margin: 0;
+  text-align: center;
+  font-size: 0.96rem;
+  color: var(--ink-700);
 }
 
 .kit-zoom-close-hint {

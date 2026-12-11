@@ -344,13 +344,15 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   /* ========================================================================
-     1C. EFEITO DE ZOOM AO CLICAR NOS 5 CARDS DO KIT
-     Ao clicar/tocar em um card, amplia suavemente no centro da tela; ao
-     clicar novamente no card, no fundo ou pressionar Esc, volta ao normal.
+     1C. EFECTO DE ZOOM FUERTE AL HACER CLIC / TOCAR EN CARDS Y FOTOS PRINCIPALES
+     Funciona en los 5 cards del kit, en la foto principal (.hero-figure) y en
+     la foto de presentación de moldes (.presentation-visual).
      ======================================================================== */
   const zoomableCards = Array.from(document.querySelectorAll('.kit-items-grid .kit-item-card'));
+  const zoomablePhotos = Array.from(document.querySelectorAll('.hero-figure, .presentation-visual'));
+  const allZoomables = [...zoomableCards, ...zoomablePhotos];
 
-  if (zoomableCards.length > 0) {
+  if (allZoomables.length > 0) {
     const backdrop = document.createElement('div');
     backdrop.className = 'kit-zoom-backdrop';
     backdrop.setAttribute('role', 'dialog');
@@ -363,34 +365,58 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const closeHint = document.createElement('p');
     closeHint.className = 'kit-zoom-close-hint';
-    closeHint.textContent = 'Toque ou clique novamente para voltar';
+    closeHint.textContent = 'Toca o haz clic nuevamente para volver';
     backdrop.appendChild(closeHint);
 
     document.body.appendChild(backdrop);
 
-    let activeSourceCard = null;
+    let activeSourceEl = null;
 
     function closeZoom() {
       if (!backdrop.classList.contains('is-open')) return;
       backdrop.classList.remove('is-open');
       backdrop.setAttribute('aria-hidden', 'true');
       document.body.classList.remove('is-kit-zoom-open');
-      if (activeSourceCard) {
-        activeSourceCard.setAttribute('aria-expanded', 'false');
-        activeSourceCard = null;
+      if (activeSourceEl) {
+        activeSourceEl.setAttribute('aria-expanded', 'false');
+        activeSourceEl = null;
       }
     }
 
-    function openZoom(card) {
+    function openZoom(el) {
       stage.innerHTML = '';
-      const cloned = card.cloneNode(true);
-      cloned.removeAttribute('tabindex');
-      cloned.removeAttribute('aria-expanded');
-      cloned.setAttribute('aria-label', 'Clique para voltar ao tamanho normal');
-      stage.appendChild(cloned);
 
-      activeSourceCard = card;
-      card.setAttribute('aria-expanded', 'true');
+      if (el.classList.contains('kit-item-card')) {
+        const cloned = el.cloneNode(true);
+        cloned.removeAttribute('tabindex');
+        cloned.removeAttribute('aria-expanded');
+        cloned.setAttribute('aria-label', 'Haz clic para volver al tamaño normal');
+        stage.appendChild(cloned);
+      } else {
+        const sourceImg = el.querySelector('img');
+        if (!sourceImg) return;
+        const box = document.createElement('div');
+        box.className = 'kit-zoom-photo-box';
+        box.setAttribute('aria-label', 'Haz clic para volver al tamaño normal');
+
+        const zoomImg = document.createElement('img');
+        zoomImg.src = sourceImg.getAttribute('src');
+        zoomImg.alt = sourceImg.alt || '';
+        box.appendChild(zoomImg);
+
+        const caption = el.querySelector('.presentation-visual-caption');
+        if (caption && caption.textContent.trim()) {
+          const capEl = document.createElement('p');
+          capEl.className = 'kit-zoom-photo-caption';
+          capEl.textContent = caption.textContent.trim();
+          box.appendChild(capEl);
+        }
+
+        stage.appendChild(box);
+      }
+
+      activeSourceEl = el;
+      el.setAttribute('aria-expanded', 'true');
       backdrop.setAttribute('aria-hidden', 'false');
       document.body.classList.add('is-kit-zoom-open');
 
@@ -399,38 +425,43 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
 
-    zoomableCards.forEach((card) => {
-      card.setAttribute('tabindex', '0');
-      card.setAttribute('role', 'button');
-      card.setAttribute('aria-expanded', 'false');
+    const pillMarkup =
+      '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg><span>Ampliar</span>';
 
-      const media = card.querySelector('.kit-item-media');
-      if (media && !media.querySelector('.kit-zoom-pill')) {
+    allZoomables.forEach((el) => {
+      el.setAttribute('tabindex', '0');
+      el.setAttribute('role', 'button');
+      el.setAttribute('aria-expanded', 'false');
+
+      const pillHost = el.classList.contains('kit-item-card')
+        ? el.querySelector('.kit-item-media')
+        : el;
+
+      if (pillHost && !pillHost.querySelector('.kit-zoom-pill')) {
         const pill = document.createElement('span');
         pill.className = 'kit-zoom-pill';
         pill.setAttribute('aria-hidden', 'true');
-        pill.innerHTML =
-          '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg><span>Ampliar</span>';
-        media.appendChild(pill);
+        pill.innerHTML = pillMarkup;
+        pillHost.appendChild(pill);
       }
 
-      card.addEventListener('click', () => {
-        if (backdrop.classList.contains('is-open') && activeSourceCard === card) {
+      el.addEventListener('click', () => {
+        if (backdrop.classList.contains('is-open') && activeSourceEl === el) {
           closeZoom();
         } else {
-          openZoom(card);
+          openZoom(el);
         }
       });
 
-      card.addEventListener('keydown', (e) => {
+      el.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
-          openZoom(card);
+          openZoom(el);
         }
       });
     });
 
-    // Clicar no card ampliado ou no fundo volta suavemente ao tamanho normal
+    // Tocar o hacer clic en el elemento ampliado o en el fondo vuelve suavemente al tamaño normal
     backdrop.addEventListener('click', () => {
       closeZoom();
     });
