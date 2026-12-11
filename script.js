@@ -135,6 +135,8 @@ document.addEventListener('DOMContentLoaded', () => {
       let lastTimestamp = null;
       let isHoverPaused = false;
       let isDragging = false;
+      let isVisible = true;
+      let rafId = null;
       let resumeAfterTimestamp = 0;
 
       // Animação suave ao clicar em Anterior / Próximo
@@ -171,6 +173,20 @@ document.addEventListener('DOMContentLoaded', () => {
         return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
       }
 
+      function ensureRunning() {
+        if (rafId === null && isVisible && !document.hidden) {
+          lastTimestamp = null;
+          rafId = window.requestAnimationFrame(tick);
+        }
+      }
+
+      function stopRunning() {
+        if (rafId !== null) {
+          window.cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+      }
+
       function nudgeBy(direction) {
         if (loopWidth <= 0 || stepWidth <= 0) measureLoop();
         isTweening = true;
@@ -178,9 +194,15 @@ document.addEventListener('DOMContentLoaded', () => {
         tweenFrom = offset;
         tweenTo = offset + direction * stepWidth;
         resumeAfterTimestamp = tweenStart + tweenDuration + 1200;
+        ensureRunning();
       }
 
       function tick(now) {
+        if (!isVisible || document.hidden) {
+          rafId = null;
+          return;
+        }
+
         if (lastTimestamp === null) {
           lastTimestamp = now;
         }
@@ -213,8 +235,35 @@ document.addEventListener('DOMContentLoaded', () => {
           renderTrack();
         }
 
-        window.requestAnimationFrame(tick);
+        rafId = window.requestAnimationFrame(tick);
       }
+
+      // Só anima o carrossel quando estiver visível na tela (economiza CPU/bateria no celular)
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              isVisible = entry.isIntersecting;
+              if (isVisible) {
+                measureLoop();
+                ensureRunning();
+              } else {
+                stopRunning();
+              }
+            });
+          },
+          { rootMargin: '180px 0px' }
+        );
+        observer.observe(kitCarousel);
+      }
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          stopRunning();
+        } else {
+          ensureRunning();
+        }
+      });
 
       // Pausa ao passar o mouse no computador (ignora toques no celular para não travar após o toque)
       kitViewport.addEventListener('pointerenter', (e) => {
@@ -290,7 +339,7 @@ document.addEventListener('DOMContentLoaded', () => {
       window.addEventListener('resize', measureLoop);
       window.addEventListener('load', measureLoop);
       measureLoop();
-      window.requestAnimationFrame(tick);
+      ensureRunning();
     }
   });
 

@@ -7,7 +7,15 @@
   <meta name="description" content="Transforme folhas de papel em uma decoração de Natal cheia de encanto. Crie uma vila natalina, monte casinhas, prepare cartões e decore seus projetos em casa.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link
+    rel="preload"
+    as="image"
+    href="img/hero-kit-navideno.webp"
+    imagesrcset="img/hero-kit-navideno-sm.webp 680w, img/hero-kit-navideno.webp 1024w"
+    imagesizes="(max-width: 600px) 95vw, 1024px"
+    fetchpriority="high"
+  >
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -36,10 +44,14 @@
           <!-- IMAGEM PRINCIPAL DO PRODUTO -->
           <figure class="hero-figure">
             <img
-              src="img/hero-kit-navideno.png"
+              src="img/hero-kit-navideno.webp"
+              srcset="img/hero-kit-navideno-sm.webp 680w, img/hero-kit-navideno.webp 1024w"
+              sizes="(max-width: 600px) 95vw, 1024px"
               alt="Kit Navideño para Imprimir: Vila Natalina, casinhas, cartões-postais e recortes decorativos em arquivos digitais"
               width="1024"
               height="682"
+              fetchpriority="high"
+              decoding="async"
             >
           </figure>
 
@@ -92,10 +104,12 @@
           <!-- IMAGEM DE APRESENTAÇÃO DOS MOLDES -->
           <div class="presentation-visual">
             <img
-              src="img/presentacion-moldes.png"
+              src="img/presentacion-moldes.webp"
               alt="Molde digital da igreja natalina em formato para imprimir, recortar e montar"
-              width="1024"
-              height="571"
+              width="900"
+              height="496"
+              loading="lazy"
+              decoding="async"
             >
             <p class="presentation-visual-caption">
               Moldes e imagens digitais organizados para imprimir, recortar e montar passo a passo.
@@ -167,10 +181,11 @@
             <video
               controls
               playsinline
-              preload="metadata"
+              preload="none"
+              poster="img/video-poster.webp"
               aria-label="Vídeo de apresentação do Kit Navideño"
             >
-              <source src="video/apresentacao-kit.mp4#t=0.001" type="video/mp4">
+              <source src="video/apresentacao-kit.mp4" type="video/mp4">
               Seu navegador não suporta a reprodução de vídeo.
             </video>
           </div>
@@ -282,7 +297,7 @@
           <!-- ITEM 1: A Vila Natalina -->
           <article class="kit-item-card">
             <div class="kit-item-media">
-              <img src="img/villa-navidena-molde.jpg" alt="Molde da Vila Natalina de papel para recortar e montar" width="1024" height="571">
+              <img src="img/villa-navidena-molde.webp" alt="Molde da Vila Natalina de papel para recortar e montar" width="720" height="414" loading="lazy" decoding="async">
             </div>
             <div class="kit-item-body">
               <h3>1. A Vila Natalina com construções, personagens e acessórios</h3>
@@ -307,7 +322,7 @@
           <!-- ITEM 2: Coleção com 10 modelos de casinhas natalinas -->
           <article class="kit-item-card">
             <div class="kit-item-media">
-              <img src="img/casitas-10-modelos.png" alt="Coleção com 10 modelos de casinhas natalinas" width="1536" height="1024">
+              <img src="img/casitas-10-modelos.webp" alt="Coleção com 10 modelos de casinhas natalinas" width="720" height="383" loading="lazy" decoding="async">
             </div>
             <div class="kit-item-body">
               <h3>2. Coleção com 10 Modelos de Casinhas Natalinas</h3>
@@ -326,7 +341,7 @@
           <!-- ITEM 3: Coleção com 30 modelos de casinhas coloridas -->
           <article class="kit-item-card">
             <div class="kit-item-media">
-              <img src="img/casitas-30-coloridas.jpg" alt="Coleção com 30 modelos de casinhas coloridas" width="1024" height="792">
+              <img src="img/casitas-30-coloridas.webp" alt="Coleção com 30 modelos de casinhas coloridas" width="720" height="580" loading="lazy" decoding="async">
             </div>
             <div class="kit-item-body">
               <h3>3. Coleção com 30 Modelos de Casinhas Coloridas</h3>
@@ -370,7 +385,7 @@
           <!-- ITEM 4: Pacote de recortes decorativos natalinos -->
           <article class="kit-item-card kit-item-card--featured">
             <div class="kit-item-media">
-              <img src="img/recortes-decorativos.png" alt="Pacote de recortes decorativos natalinos" width="1070" height="1525">
+              <img src="img/recortes-decorativos.webp" alt="Pacote de recortes decorativos natalinos" width="600" height="855" loading="lazy" decoding="async">
             </div>
             <div class="kit-item-body">
               <h3>4. Pacote de Recortes Decorativos Natalinos</h3>
@@ -389,7 +404,7 @@
           <!-- ITEM 5: 25 cartões-postais de Natal -->
           <article class="kit-item-card kit-item-card--featured">
             <div class="kit-item-media">
-              <img src="img/tarjetas-postales-25.png" alt="25 cartões-postais de Natal para imprimir e escrever mensagens" width="1070" height="1525">
+              <img src="img/tarjetas-postales-25.webp" alt="25 cartões-postais de Natal para imprimir e escrever mensagens" width="600" height="855" loading="lazy" decoding="async">
             </div>
             <div class="kit-item-body">
               <h3>5. 25 Cartões-Postais de Natal para Imprimir e Escrever</h3>
@@ -761,6 +776,6 @@
     </div>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="script.js" defer></script>
 </body>
 </html>

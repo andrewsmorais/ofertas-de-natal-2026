@@ -723,6 +723,7 @@ p {
   margin: 0 auto;
   padding: 0 1.25rem;
   position: relative;
+  contain: layout style;
 }
 
 .kit-carousel > .container {
