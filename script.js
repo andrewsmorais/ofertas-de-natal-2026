@@ -360,6 +360,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const stage = document.createElement('div');
     stage.className = 'kit-zoom-stage';
     backdrop.appendChild(stage);
+
+    const closeHint = document.createElement('p');
+    closeHint.className = 'kit-zoom-close-hint';
+    closeHint.textContent = 'Toque ou clique novamente para voltar';
+    backdrop.appendChild(closeHint);
+
     document.body.appendChild(backdrop);
 
     let activeSourceCard = null;
@@ -368,6 +374,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!backdrop.classList.contains('is-open')) return;
       backdrop.classList.remove('is-open');
       backdrop.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('is-kit-zoom-open');
       if (activeSourceCard) {
         activeSourceCard.setAttribute('aria-expanded', 'false');
         activeSourceCard = null;
@@ -385,6 +392,7 @@ document.addEventListener('DOMContentLoaded', () => {
       activeSourceCard = card;
       card.setAttribute('aria-expanded', 'true');
       backdrop.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('is-kit-zoom-open');
 
       window.requestAnimationFrame(() => {
         backdrop.classList.add('is-open');
@@ -395,6 +403,16 @@ document.addEventListener('DOMContentLoaded', () => {
       card.setAttribute('tabindex', '0');
       card.setAttribute('role', 'button');
       card.setAttribute('aria-expanded', 'false');
+
+      const media = card.querySelector('.kit-item-media');
+      if (media && !media.querySelector('.kit-zoom-pill')) {
+        const pill = document.createElement('span');
+        pill.className = 'kit-zoom-pill';
+        pill.setAttribute('aria-hidden', 'true');
+        pill.innerHTML =
+          '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg><span>Ampliar</span>';
+        media.appendChild(pill);
+      }
 
       card.addEventListener('click', () => {
         if (backdrop.classList.contains('is-open') && activeSourceCard === card) {
