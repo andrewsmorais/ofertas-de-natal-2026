@@ -714,20 +714,20 @@ p {
 }
 
 .kit-contents-section .container {
-  max-width: 1120px;
+  max-width: 1280px;
 }
 
 .kit-items-grid {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 1.5rem;
-  max-width: 1060px;
+  gap: 1.75rem;
+  max-width: 1240px;
   margin: 0 auto;
 }
 
 .kit-items-grid + .kit-items-grid {
-  margin-top: 2rem;
+  margin-top: 2.25rem;
 }
 
 .kit-carousel {
@@ -797,27 +797,107 @@ p {
 }
 
 .kit-item-card {
-  flex: 0 0 315px;
-  width: 315px;
+  flex: 0 0 375px;
+  width: 375px;
   aspect-ratio: 9 / 16;
   display: flex;
   flex-direction: column;
-  gap: 0.85rem;
+  gap: 1rem;
   background-color: var(--cream-100);
   border: 2px solid var(--cream-300);
   border-radius: var(--radius-lg);
-  padding: 0.95rem;
+  padding: 1.15rem;
   box-shadow: var(--shadow-md);
+  cursor: zoom-in;
+  transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+}
+
+.kit-item-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--gold-500);
 }
 
 .kit-item-card--featured {
-  flex: 0 0 315px;
-  width: 315px;
+  flex: 0 0 375px;
+  width: 375px;
   aspect-ratio: 9 / 16;
   background-color: var(--pine-900);
   color: var(--cream-50);
   border-color: var(--gold-500);
   box-shadow: var(--shadow-lg);
+}
+
+/* ==========================================================================
+   EFEITO DE ZOOM AO CLICAR NOS CARDS DO KIT
+   ========================================================================== */
+.kit-zoom-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  background-color: rgba(13, 35, 24, 0.8);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  cursor: zoom-out;
+  transition: opacity 0.24s ease, visibility 0.24s ease;
+}
+
+.kit-zoom-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.kit-zoom-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 94vw;
+  max-height: 92vh;
+  transform: scale(0.86);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.kit-zoom-backdrop.is-open .kit-zoom-stage {
+  transform: scale(1);
+}
+
+.kit-zoom-stage .kit-item-card,
+.kit-zoom-stage .kit-item-card--featured {
+  flex: none;
+  width: min(500px, 92vw);
+  max-height: 90vh;
+  aspect-ratio: 9 / 16;
+  padding: 1.3rem;
+  gap: 1.05rem;
+  cursor: zoom-out;
+  box-shadow: 0 28px 64px -12px rgba(0, 0, 0, 0.52);
+  overflow-y: auto;
+}
+
+.kit-zoom-stage .kit-item-card:hover {
+  transform: none;
+}
+
+.kit-zoom-stage .kit-item-media {
+  min-height: 280px;
+}
+
+.kit-zoom-stage .kit-item-body h3 {
+  font-size: clamp(1.15rem, 2.2vw, 1.42rem);
+}
+
+.kit-zoom-stage .kit-item-body p {
+  font-size: clamp(0.9rem, 1.7vw, 1.04rem);
+}
+
+.kit-zoom-stage .kit-item-details {
+  font-size: clamp(0.86rem, 1.6vw, 0.98rem);
 }
 
 .kit-item-card--featured h3 {
@@ -872,16 +952,16 @@ p {
 }
 
 .kit-item-body h3 {
-  font-size: 1.04rem;
+  font-size: 1.18rem;
   line-height: 1.26;
-  margin-bottom: 0.4rem;
+  margin-bottom: 0.45rem;
 }
 
 .kit-item-body p {
-  font-size: 0.85rem;
-  line-height: 1.44;
+  font-size: 0.94rem;
+  line-height: 1.46;
   color: var(--ink-700);
-  margin-bottom: 0.52rem;
+  margin-bottom: 0.6rem;
 }
 
 .kit-item-card--featured .kit-item-body p {
@@ -894,9 +974,9 @@ p {
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.36rem;
-  font-size: 0.82rem;
-  line-height: 1.36;
+  gap: 0.44rem;
+  font-size: 0.9rem;
+  line-height: 1.38;
 }
 
 .kit-item-details li {

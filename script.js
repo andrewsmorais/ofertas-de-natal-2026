@@ -344,6 +344,87 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   /* ========================================================================
+     1C. EFEITO DE ZOOM AO CLICAR NOS 5 CARDS DO KIT
+     Ao clicar/tocar em um card, amplia suavemente no centro da tela; ao
+     clicar novamente no card, no fundo ou pressionar Esc, volta ao normal.
+     ======================================================================== */
+  const zoomableCards = Array.from(document.querySelectorAll('.kit-items-grid .kit-item-card'));
+
+  if (zoomableCards.length > 0) {
+    const backdrop = document.createElement('div');
+    backdrop.className = 'kit-zoom-backdrop';
+    backdrop.setAttribute('role', 'dialog');
+    backdrop.setAttribute('aria-modal', 'true');
+    backdrop.setAttribute('aria-hidden', 'true');
+
+    const stage = document.createElement('div');
+    stage.className = 'kit-zoom-stage';
+    backdrop.appendChild(stage);
+    document.body.appendChild(backdrop);
+
+    let activeSourceCard = null;
+
+    function closeZoom() {
+      if (!backdrop.classList.contains('is-open')) return;
+      backdrop.classList.remove('is-open');
+      backdrop.setAttribute('aria-hidden', 'true');
+      if (activeSourceCard) {
+        activeSourceCard.setAttribute('aria-expanded', 'false');
+        activeSourceCard = null;
+      }
+    }
+
+    function openZoom(card) {
+      stage.innerHTML = '';
+      const cloned = card.cloneNode(true);
+      cloned.removeAttribute('tabindex');
+      cloned.removeAttribute('aria-expanded');
+      cloned.setAttribute('aria-label', 'Clique para voltar ao tamanho normal');
+      stage.appendChild(cloned);
+
+      activeSourceCard = card;
+      card.setAttribute('aria-expanded', 'true');
+      backdrop.setAttribute('aria-hidden', 'false');
+
+      window.requestAnimationFrame(() => {
+        backdrop.classList.add('is-open');
+      });
+    }
+
+    zoomableCards.forEach((card) => {
+      card.setAttribute('tabindex', '0');
+      card.setAttribute('role', 'button');
+      card.setAttribute('aria-expanded', 'false');
+
+      card.addEventListener('click', () => {
+        if (backdrop.classList.contains('is-open') && activeSourceCard === card) {
+          closeZoom();
+        } else {
+          openZoom(card);
+        }
+      });
+
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openZoom(card);
+        }
+      });
+    });
+
+    // Clicar no card ampliado ou no fundo volta suavemente ao tamanho normal
+    backdrop.addEventListener('click', () => {
+      closeZoom();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeZoom();
+      }
+    });
+  }
+
+  /* ========================================================================
      2. ACORDEÓN DE PREGUNTAS FRECUENTES
      ======================================================================== */
   const faqButtons = document.querySelectorAll('.faq-question');
